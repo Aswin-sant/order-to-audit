@@ -1,0 +1,15 @@
+# Stage 1: just the PostgreSQL database. (Full app container added in the final stage.)
+services:
+  db:
+    image: postgres:16
+    container_name: foodapp-db
+    environment:
+      POSTGRES_USER: foodapp
+      POSTGRES_PASSWORD: foodapp
+      POSTGRES_DB: foodapp
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+volumes:
+  pgdata:
